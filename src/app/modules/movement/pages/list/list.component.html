@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Movimientos</h2>
+  <button routerLink="/movements/form" class="btn-primary">Nuevo Movimiento</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cuenta</th>
+        <th>Tipo</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of movements">
+        <td>{{ m.id }}</td>
+        <td>{{ getAccountNumber(m.accountId) }}</td>
+        <td>{{ m.type }}</td>
+        <td>{{ m.amount }}</td>
+        <td>{{ m.date | date: 'short' }}</td>
+        <td>{{ m.description }}</td>
+        <td>
+          <button [routerLink]="['/movements/form', m.id]">Editar</button>
+          <button (click)="deleteMovement(m.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

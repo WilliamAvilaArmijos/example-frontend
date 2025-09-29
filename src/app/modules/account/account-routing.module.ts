@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AccountComponent } from './account.component';
 import { ListComponentAccount } from './pages/list/list.component';
 import { FormComponentAccount } from './pages/form/form.component';
 

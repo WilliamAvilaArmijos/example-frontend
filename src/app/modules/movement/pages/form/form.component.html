@@ -1,0 +1,27 @@
+<div class="form-container">
+  <h2>{{ editing ? 'Editar Movimiento' : 'Nuevo Movimiento' }}</h2>
+
+  <form [formGroup]="movementForm" (ngSubmit)="save()">
+    <label>Cuenta:</label>
+    <select formControlName="accountId">
+      <option *ngFor="let account of accounts" [value]="account.id">
+        {{ account.accountNumber }}
+      </option>
+    </select>
+
+    <label>Tipo:</label>
+    <select formControlName="type">
+      <option value="CREDITO">Crédito</option>
+      <option value="DEBITO">Débito</option>
+    </select>
+
+    <label>Monto:</label>
+    <input type="number" formControlName="amount" />
+
+    <label>Descripción:</label>
+    <input formControlName="description" />
+
+
+    <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
+  </form>
+</div>
