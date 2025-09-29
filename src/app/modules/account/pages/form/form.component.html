@@ -1,0 +1,32 @@
+<div class="form-container">
+  <h2>{{ editing ? 'Editar Cuenta' : 'Nueva Cuenta' }}</h2>
+
+  <form [formGroup]="accountForm" (ngSubmit)="save()">
+    <label>Número:</label>
+    <input formControlName="accountNumber" />
+
+    <label>Tipo:</label>
+    <select formControlName="accountType">
+      <option value="Ahorros">Ahorros</option>
+      <option value="Corriente">Corriente</option>
+    </select>
+
+    <label>Saldo:</label>
+    <input type="number" formControlName="balance" />
+
+    <label>Estado:</label>
+    <select formControlName="status">
+      <option value="1">Activo</option>
+      <option value="0">Inactivo</option>
+    </select>
+
+    <label>Cliente:</label>
+    <select formControlName="clientId">
+    <option *ngFor="let client of clients" [value]="client.id">
+        {{ client.name }}
+    </option>
+    </select>
+
+    <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
+  </form>
+</div>

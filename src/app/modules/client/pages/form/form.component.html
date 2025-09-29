@@ -1,0 +1,25 @@
+<div class="form-container">
+  <h2>{{ editing ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+
+  <form [formGroup]="clientForm" (ngSubmit)="save()">
+    <label>Nombre:</label>
+    <input formControlName="name" />
+
+    <label>Edad:</label>
+    <input type="number" formControlName="age" />
+
+    <label>Identificación:</label>
+    <input formControlName="identification" />
+
+    <label>Teléfono:</label>
+    <input formControlName="phone" />
+
+    <label>Estado:</label>
+    <select formControlName="status">
+      <option value="1">Activo</option>
+      <option value="0">Inactivo</option>
+    </select>
+    <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
+  </form>
+</div>
+

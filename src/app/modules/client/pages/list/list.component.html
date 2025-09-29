@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Clientes</h2>
+    <button (click)="goToForm()" class="btn-primary">Nuevo Cliente</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Identificación</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.id }}</td>
+        <td>{{ client.name }}</td>
+        <td>{{ client.age }}</td>
+        <td>{{ client.identification }}</td>
+        <td>{{ client.phone }}</td>
+        <td>{{ client.status }}</td>
+        <td>
+          <button (click)="editClient(client.id)">Editar</button>
+          <button (click)="deleteClient(client.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

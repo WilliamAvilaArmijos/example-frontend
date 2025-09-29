@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Cuentas</h2>
+  <button (click)="goToForm()" class="btn-primary">Nueva Cuenta</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Número</th>
+        <th>Tipo</th>
+        <th>Saldo</th>
+        <th>Estado</th>
+        <th>ID Cliente</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let account of accounts">
+        <td>{{ account.id }}</td>
+        <td>{{ account.accountNumber }}</td>
+        <td>{{ account.accountType }}</td>
+        <td>{{ account.balance }}</td>
+        <td>{{ account.status === '1' ? 'Activo' : 'Inactivo' }}</td>
+        <td>{{ getClientName(account.clientId) }}</td>
+        <td>
+          <button (click)="editAccount(account.id)">Editar</button>
+          <button (click)="deleteAccount(account.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
