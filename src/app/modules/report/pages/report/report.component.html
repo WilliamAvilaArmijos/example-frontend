@@ -1,0 +1,28 @@
+<div class="form-container">
+  <h2>Generar Reporte</h2>
+
+  <div *ngIf="errorMsg" style="color: red; margin-bottom: 8px">{{ errorMsg }}</div>
+
+  <form (ngSubmit)="generarPDF()">
+    <div>
+      <label>ID Cliente</label><br />
+      <select [(ngModel)]="clienteId" name="clienteId" id="clienteId" required>
+        <option *ngFor="let cliente of clientes" [value]="cliente.id">{{ cliente.name }}</option>
+      </select>
+    </div>
+
+    <div style="margin-top:8px;">
+      <label>Fecha inicio</label><br />
+      <input type="date" [(ngModel)]="fechaInicio" name="fechaInicio" required />
+    </div>
+
+    <div style="margin-top:8px;">
+      <label>Fecha fin</label><br />
+      <input type="date" [(ngModel)]="fechaFin" name="fechaFin" required />
+    </div>
+
+    <div style="margin-top:12px;">
+      <button type="submit" [disabled]="loading">{{ loading ? 'Generando...' : 'Generar PDF' }}</button>
+    </div>
+  </form>
+</div>
