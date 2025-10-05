@@ -14,11 +14,26 @@
     <label>Teléfono:</label>
     <input formControlName="phone" />
 
-    <label>Estado:</label>
-    <select formControlName="status">
-      <option value="1">Activo</option>
-      <option value="0">Inactivo</option>
+    <label>Dirección:</label>
+    <input formControlName="address" />
+
+    <label>Contraseña:</label>
+    <input type="password" formControlName="password" />
+
+    <label>Género:</label>
+    <select formControlName="gender">
+      <option value="" disabled selected>Seleccione un género</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+      <option value="Otro">Otro</option>
     </select>
+
+    <label for="status">Estado</label>
+    <select id="status" name="status" class="form-control" formControlName="status" required>
+      <option [ngValue]="true">Activo</option>
+      <option [ngValue]="false">Inactivo</option>
+    </select>
+
     <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
   </form>
 </div>

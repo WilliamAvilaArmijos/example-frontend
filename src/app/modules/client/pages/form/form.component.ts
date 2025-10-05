@@ -26,8 +26,11 @@ export class FormComponent implements OnInit {
       name: ['', Validators.required],
       age: [0, Validators.required],
       identification: ['', Validators.required],
+      address: ['', Validators.required],
       phone: ['', Validators.required],
-      status: [1, Validators.required]
+      password: ['', Validators.required],
+      gender: ['', Validators.required],
+      status: [true]
     });
 
     this.route.params.subscribe(params => {

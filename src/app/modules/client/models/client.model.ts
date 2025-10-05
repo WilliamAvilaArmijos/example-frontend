@@ -7,5 +7,5 @@ export interface Client {
   address: string;
   phone: string;
   password: string;
-  status: string;
+  status: boolean;
 }
