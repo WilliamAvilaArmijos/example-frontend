@@ -8,9 +8,9 @@ body {
   min-height: 100vh;
 }
 
-
 .form-container {
-  max-width: 500px;
+  width: 95%;
+  max-width: 1200px;
   margin: 50px auto;
   padding: 30px;
   background-color: #ffffff;
@@ -75,4 +75,80 @@ button:disabled {
 [style*="color: red"] {
   text-align: center;
   font-weight: bold;
+}
+
+.table-container {
+  margin-top: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 20px;
+}
+
+th {
+  background-color: #1e3a8a;
+  color: white;
+  font-weight: 600;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+th:first-child {
+  border-top-left-radius: 8px;
+}
+
+th:last-child {
+  border-top-right-radius: 8px;
+}
+
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333;
+  font-size: 14px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: #f8f9fa;
+}
+
+.status-active {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.status-inactive {
+  color: #d32f2f;
+  font-weight: 500;
+}
+
+.currency-positive {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.currency-negative {
+  color: #d32f2f;
+  font-weight: 500;
+}
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
 }

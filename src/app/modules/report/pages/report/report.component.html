@@ -3,26 +3,70 @@
 
   <div *ngIf="errorMsg" style="color: red; margin-bottom: 8px">{{ errorMsg }}</div>
 
-  <form (ngSubmit)="generarPDF()">
-    <div>
-      <label>ID Cliente</label><br />
+  <form #reportForm="ngForm">
+    <div class="form-group">
+      <label for="clienteId">Cliente</label>
       <select [(ngModel)]="clienteId" name="clienteId" id="clienteId" required>
         <option *ngFor="let cliente of clientes" [value]="cliente.id">{{ cliente.name }}</option>
       </select>
     </div>
 
-    <div style="margin-top:8px;">
-      <label>Fecha inicio</label><br />
-      <input type="date" [(ngModel)]="fechaInicio" name="fechaInicio" required />
+    <div class="form-group">
+      <label for="fechaInicio">Fecha inicio</label>
+      <input type="date" id="fechaInicio" [(ngModel)]="fechaInicio" name="fechaInicio" required />
     </div>
 
-    <div style="margin-top:8px;">
-      <label>Fecha fin</label><br />
-      <input type="date" [(ngModel)]="fechaFin" name="fechaFin" required />
+    <div class="form-group">
+      <label for="fechaFin">Fecha fin</label>
+      <input type="date" id="fechaFin" [(ngModel)]="fechaFin" name="fechaFin" required />
     </div>
 
-    <div style="margin-top:12px;">
-      <button type="submit" [disabled]="loading">{{ loading ? 'Generando...' : 'Generar PDF' }}</button>
+    <div class="buttons-container">
+      <button type="button" (click)="generarPDF()" [disabled]="loading || !reportForm.form.valid">
+        {{ loading ? 'Generando PDF...' : 'Generar PDF' }}
+      </button>
+      <button type="button" (click)="mostrarTabla()" [disabled]="loadingTable || !reportForm.form.valid">
+        {{ loadingTable ? 'Cargando...' : 'Mostrar Tabla' }}
+      </button>
     </div>
   </form>
+
+  <div class="table-container" *ngIf="showTable && reportData.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Cliente</th>
+          <th>Número de Cuenta</th>
+          <th>Tipo de Cuenta</th>
+          <th>Saldo Inicial</th>
+          <th>Estado</th>
+          <th>Movimiento</th>
+          <th>Saldo Disponible</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of reportData">
+          <td>{{ item.date | date:'dd/MM/yyyy' }}</td>
+          <td>{{ item.client }}</td>
+          <td>{{ item.accountNumber }}</td>
+          <td>{{ item.accountType }}</td>
+          <td>{{ item.initBalance | currency }}</td>
+          <td [class]="item.status ? 'status-active' : 'status-inactive'">
+            {{ item.status ? 'Activo' : 'Inactivo' }}
+          </td>
+          <td [class]="item.amount >= 0 ? 'currency-positive' : 'currency-negative'">
+            {{ item.amount | currency }}
+          </td>
+          <td [class]="item.balance >= 0 ? 'currency-positive' : 'currency-negative'">
+            {{ item.balance | currency }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="showTable && reportData.length === 0 && !loadingTable" class="no-data">
+    No hay datos para mostrar en el período seleccionado
+  </div>
 </div>
