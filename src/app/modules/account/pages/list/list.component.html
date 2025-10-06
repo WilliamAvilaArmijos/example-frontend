@@ -20,11 +20,10 @@
         <td>{{ account.accountNumber }}</td>
         <td>{{ account.accountType }}</td>
         <td>{{ account.balance }}</td>
-        <td>{{ account.status === '1' ? 'Activo' : 'Inactivo' }}</td>
+        <td>{{ account.status ? 'Activo' : 'Inactivo' }}</td>
         <td>{{ getClientName(account.clientId) }}</td>
         <td>
           <button (click)="editAccount(account.id)">Editar</button>
-          <button (click)="deleteAccount(account.id)">Eliminar</button>
         </td>
       </tr>
     </tbody>

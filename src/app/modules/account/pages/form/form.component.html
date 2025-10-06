@@ -3,30 +3,66 @@
 
   <form [formGroup]="accountForm" (ngSubmit)="save()">
     <label>Número:</label>
-    <input formControlName="accountNumber" />
+    <input formControlName="accountNumber" [attr.readonly]="editing ? '' : null" [class.readonly]="editing" />
+    <div *ngIf="accountForm.get('accountNumber')?.errors && accountForm.get('accountNumber')?.touched" class="error-message">
+      <span *ngIf="accountForm.get('accountNumber')?.errors?.['required']">El número de cuenta es requerido</span>
+      <span *ngIf="accountForm.get('accountNumber')?.errors?.['minlength'] || accountForm.get('accountNumber')?.errors?.['maxlength']">El número de cuenta debe tener entre 6 y 20 caracteres</span>
+      <span *ngIf="accountForm.get('accountNumber')?.errors?.['backendError']">{{ accountForm.get('accountNumber')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Tipo:</label>
     <select formControlName="accountType">
+      <option value="" disabled>Seleccione un tipo</option>
       <option value="Ahorros">Ahorros</option>
       <option value="Corriente">Corriente</option>
     </select>
+    <div *ngIf="accountForm.get('accountType')?.errors && accountForm.get('accountType')?.touched" class="error-message">
+      <span *ngIf="accountForm.get('accountType')?.errors?.['required']">El tipo de cuenta es requerido</span>
+      <span *ngIf="accountForm.get('accountType')?.errors?.['backendError']">{{ accountForm.get('accountType')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Saldo:</label>
-    <input type="number" formControlName="balance" />
+    <input type="number" formControlName="balance" [attr.readonly]="editing ? '' : null" [class.readonly]="editing" />
+    <div *ngIf="accountForm.get('balance')?.errors && accountForm.get('balance')?.touched" class="error-message">
+      <span *ngIf="accountForm.get('balance')?.errors?.['required']">El saldo es requerido</span>
+      <span *ngIf="accountForm.get('balance')?.errors?.['min']">El saldo no puede ser negativo</span>
+      <span *ngIf="accountForm.get('balance')?.errors?.['backendError']">{{ accountForm.get('balance')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Estado:</label>
     <select formControlName="status">
-      <option value="1">Activo</option>
-      <option value="0">Inactivo</option>
+      <option [ngValue]="true">Activo</option>
+      <option [ngValue]="false">Inactivo</option>
     </select>
+    <div *ngIf="accountForm.get('status')?.errors && accountForm.get('status')?.touched" class="error-message">
+      <span *ngIf="accountForm.get('status')?.errors?.['required']">El estado es requerido</span>
+      <span *ngIf="accountForm.get('status')?.errors?.['backendError']">{{ accountForm.get('status')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Cliente:</label>
-    <select formControlName="Cliente">
-    <option *ngFor="let client of clients" [value]="client.id">
+    <select formControlName="clientId">
+      <option value="" disabled>Seleccione un cliente</option>
+      <option *ngFor="let client of clients" [ngValue]="client.id">
         {{ client.name }}
-    </option>
+      </option>
     </select>
+    <div *ngIf="accountForm.get('clientId')?.errors && accountForm.get('clientId')?.touched" class="error-message">
+      <span *ngIf="accountForm.get('clientId')?.errors?.['required']">El cliente es requerido</span>
+      <span *ngIf="accountForm.get('clientId')?.errors?.['backendError']">{{ accountForm.get('clientId')?.errors?.['backendError'] }}</span>
+    </div>
 
-    <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
+    <div class="form-messages">
+      <div *ngIf="submitError" class="error-message">
+        {{ submitError }}
+      </div>
+      <div *ngIf="submitSuccess" class="success-message">
+        {{ editing ? 'Cuenta actualizada exitosamente!' : 'Cuenta creada exitosamente!' }}
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loading">
+      <span *ngIf="!loading">{{ editing ? 'Actualizar' : 'Guardar' }}</span>
+      <span *ngIf="loading">Procesando...</span>
+    </button>
   </form>
 </div>

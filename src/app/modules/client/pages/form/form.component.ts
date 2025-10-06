@@ -13,6 +13,7 @@ export class FormComponent implements OnInit {
   clientForm!: FormGroup;
   editing = false;
   clientId!: number;
+  backendErrors: { [key: string]: string } = {};
 
   constructor(
     private fb: FormBuilder,
@@ -23,12 +24,12 @@ export class FormComponent implements OnInit {
 
   ngOnInit(): void {
     this.clientForm = this.fb.group({
-      name: ['', Validators.required],
-      age: [0, Validators.required],
-      identification: ['', Validators.required],
-      address: ['', Validators.required],
-      phone: ['', Validators.required],
-      password: ['', Validators.required],
+      name: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(100)]],
+      age: [0, [Validators.required, Validators.min(18), Validators.max(120)]],
+      identification: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10)]],
+      address: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(100)]],
+      phone: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(10)]],
+      password: ['', [Validators.required, Validators.minLength(4)]],
       gender: ['', Validators.required],
       status: [true]
     });
@@ -45,15 +46,33 @@ export class FormComponent implements OnInit {
   }
 
   save() {
+    this.backendErrors = {};
     const clientData = this.clientForm.value as Client;
+    
+    const handleError = (error: any) => {
+      if (error.error && error.error.errors) {
+        this.backendErrors = error.error.errors;
+        // Marcar los campos con errores
+        Object.keys(this.backendErrors).forEach(key => {
+          const control = this.clientForm.get(key);
+          if (control) {
+            control.setErrors({ 'backendError': this.backendErrors[key] });
+            control.markAsTouched();
+          }
+        });
+      }
+    };
+
     if (this.editing) {
       clientData.id = this.clientId;
-      this.clientService.updateClient(clientData).subscribe(() => {
-        this.router.navigate(['/clients']);
+      this.clientService.updateClient(clientData).subscribe({
+        next: () => this.router.navigate(['/clients']),
+        error: handleError
       });
     } else {
-      this.clientService.addClient(clientData).subscribe(() => {
-        this.router.navigate(['/clients']);
+      this.clientService.addClient(clientData).subscribe({
+        next: () => this.router.navigate(['/clients']),
+        error: handleError
       });
     }
   }

@@ -4,21 +4,46 @@
   <form [formGroup]="clientForm" (ngSubmit)="save()">
     <label>Nombre:</label>
     <input formControlName="name" />
+    <div *ngIf="clientForm.get('name')?.errors && clientForm.get('name')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('name')?.errors?.['required']">El nombre es requerido</span>
+      <span *ngIf="clientForm.get('name')?.errors?.['minlength'] || clientForm.get('name')?.errors?.['maxlength']">El nombre debe tener entre 4 y 100 caracteres</span>
+    </div>
 
     <label>Edad:</label>
     <input type="number" formControlName="age" />
+    <div *ngIf="clientForm.get('age')?.errors && clientForm.get('age')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('age')?.errors?.['required']">La edad es requerida</span>
+      <span *ngIf="clientForm.get('age')?.errors?.['min'] || clientForm.get('age')?.errors?.['max']">La edad debe estar entre 18 y 120 años</span>
+      <span *ngIf="clientForm.get('age')?.errors?.['backendError']">{{ clientForm.get('age')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Identificación:</label>
     <input formControlName="identification" />
+    <div *ngIf="clientForm.get('identification')?.errors && clientForm.get('identification')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('identification')?.errors?.['required']">La identificación es requerida</span>
+      <span *ngIf="clientForm.get('identification')?.errors?.['minlength'] || clientForm.get('identification')?.errors?.['maxlength']">La identificación debe tener entre 8 y 10 caracteres</span>
+    </div>
 
     <label>Teléfono:</label>
     <input formControlName="phone" />
+    <div *ngIf="clientForm.get('phone')?.errors && clientForm.get('phone')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('phone')?.errors?.['required']">El teléfono es requerido</span>
+      <span *ngIf="clientForm.get('phone')?.errors?.['minlength'] || clientForm.get('phone')?.errors?.['maxlength']">El teléfono debe tener entre 8 y 10 dígitos</span>
+    </div>
 
     <label>Dirección:</label>
     <input formControlName="address" />
+    <div *ngIf="clientForm.get('address')?.errors && clientForm.get('address')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('address')?.errors?.['required']">La dirección es requerida</span>
+      <span *ngIf="clientForm.get('address')?.errors?.['minlength'] || clientForm.get('address')?.errors?.['maxlength']">La dirección debe tener entre 4 y 100 caracteres</span>
+    </div>
 
     <label>Contraseña:</label>
     <input type="password" formControlName="password" />
+    <div *ngIf="clientForm.get('password')?.errors && clientForm.get('password')?.touched" class="error-message">
+      <span *ngIf="clientForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
+      <span *ngIf="clientForm.get('password')?.errors?.['minlength']">La contraseña debe tener al menos 8 caracteres</span>
+    </div>
 
     <label>Género:</label>
     <select formControlName="gender">

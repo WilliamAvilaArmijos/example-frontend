@@ -3,6 +3,6 @@ export interface Account {
   accountNumber: string;
   accountType: string;
   balance: number;
-  status: string;
+  status: boolean;
   clientId: number; 
 }

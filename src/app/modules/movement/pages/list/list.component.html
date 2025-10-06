@@ -11,7 +11,6 @@
         <th>Monto</th>
         <th>Fecha</th>
         <th>Descripción</th>
-        <th>Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -22,10 +21,6 @@
         <td>{{ m.amount }}</td>
         <td>{{ m.date | date: 'short' }}</td>
         <td>{{ m.description }}</td>
-        <td>
-          <button [routerLink]="['/movements/form', m.id]">Editar</button>
-          <button (click)="deleteMovement(m.id)">Eliminar</button>
-        </td>
       </tr>
     </tbody>
   </table>
