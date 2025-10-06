@@ -4,24 +4,56 @@
   <form [formGroup]="movementForm" (ngSubmit)="save()">
     <label>Cuenta:</label>
     <select formControlName="accountId">
-      <option *ngFor="let account of accounts" [value]="account.id">
+      <option value="" disabled>Seleccione una cuenta</option>
+      <option *ngFor="let account of accounts" [ngValue]="account.id">
         {{ account.accountNumber }}
       </option>
     </select>
+    <div *ngIf="movementForm.get('accountId')?.errors && movementForm.get('accountId')?.touched" class="error-message">
+      <span *ngIf="movementForm.get('accountId')?.errors?.['required']">La cuenta es requerida</span>
+      <span *ngIf="movementForm.get('accountId')?.errors?.['backendError']">{{ movementForm.get('accountId')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Tipo:</label>
     <select formControlName="type">
+      <option value="" disabled>Seleccione un tipo</option>
       <option value="CREDITO">Crédito</option>
       <option value="DEBITO">Débito</option>
     </select>
+    <div *ngIf="movementForm.get('type')?.errors && movementForm.get('type')?.touched" class="error-message">
+      <span *ngIf="movementForm.get('type')?.errors?.['required']">El tipo de movimiento es requerido</span>
+      <span *ngIf="movementForm.get('type')?.errors?.['backendError']">{{ movementForm.get('type')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Monto:</label>
-    <input type="number" formControlName="amount" />
+    <input type="number" formControlName="amount" step="0.01" />
+    <div *ngIf="movementForm.get('amount')?.errors && movementForm.get('amount')?.touched" class="error-message">
+      <span *ngIf="movementForm.get('amount')?.errors?.['required']">El monto es requerido</span>
+      <span *ngIf="movementForm.get('amount')?.errors?.['min']">El monto debe ser mayor a 0</span>
+      <span *ngIf="movementForm.get('amount')?.errors?.['backendError']">{{ movementForm.get('amount')?.errors?.['backendError'] }}</span>
+    </div>
 
     <label>Descripción:</label>
     <input formControlName="description" />
+    <div *ngIf="movementForm.get('description')?.errors && movementForm.get('description')?.touched" class="error-message">
+      <span *ngIf="movementForm.get('description')?.errors?.['required']">La descripción es requerida</span>
+      <span *ngIf="movementForm.get('description')?.errors?.['minlength']">La descripción debe tener al menos 3 caracteres</span>
+      <span *ngIf="movementForm.get('description')?.errors?.['maxlength']">La descripción no puede tener más de 100 caracteres</span>
+      <span *ngIf="movementForm.get('description')?.errors?.['backendError']">{{ movementForm.get('description')?.errors?.['backendError'] }}</span>
+    </div>
 
+    <div class="form-messages">
+      <div *ngIf="submitError" class="error-message">
+        {{ submitError }}
+      </div>
+      <div *ngIf="submitSuccess" class="success-message">
+        {{ editing ? 'Movimiento actualizado exitosamente!' : 'Movimiento registrado exitosamente!' }}
+      </div>
+    </div>
 
-    <button type="submit">{{ editing ? 'Actualizar' : 'Guardar' }}</button>
+    <button type="submit" [disabled]="loading">
+      <span *ngIf="!loading">{{ editing ? 'Actualizar' : 'Guardar' }}</span>
+      <span *ngIf="loading">Procesando...</span>
+    </button>
   </form>
 </div>
